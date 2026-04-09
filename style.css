@@ -1,0 +1,359 @@
+/* ============================================
+   Portfolio - Emy PHILIPPE DURAND
+   style.css
+   ============================================ */
+
+/* ---------- Imports & variables ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary:      #4f46e5;
+  --primary-light:#ede9fe;
+  --primary-dark: #3730a3;
+  --accent:       #7c3aed;
+  --text:         #1e1b4b;
+  --text-muted:   #6b7280;
+  --bg:           #f8f7ff;
+  --surface:      #ffffff;
+  --border:       #e5e7eb;
+  --radius:       12px;
+  --shadow:       0 4px 24px rgba(79,70,229,.08);
+  --transition:   .25s ease;
+}
+
+/* ---------- Reset & base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ---------- Container ---------- */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  background: rgba(255,255,255,.85) !important;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: .75rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--primary) !important;
+  letter-spacing: -.3px;
+}
+
+.nav-link {
+  color: var(--text-muted) !important;
+  font-size: .9rem;
+  font-weight: 500;
+  padding: .4rem .9rem !important;
+  border-radius: 8px;
+  transition: color var(--transition), background var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--primary) !important;
+  background: var(--primary-light);
+}
+
+/* ---------- Hero / Bienvenue ---------- */
+nav#bienvenue {
+  text-align: center;
+  padding: 4rem 1rem 2rem;
+}
+
+nav#bienvenue h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: .5rem;
+}
+
+nav#bienvenue h5 {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  margin: 0;
+}
+
+/* ---------- Intro card ---------- */
+.card.m-auto.w-75 {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+  margin: 1.5rem auto 3rem !important;
+  position: relative;
+}
+
+.card.m-auto.w-75::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--primary), var(--accent));
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.card.m-auto.w-75 p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: .97rem;
+}
+
+/* ---------- Section headings ---------- */
+h2.display-5.border-bottom {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text);
+  border-bottom: 2px solid var(--primary-light) !important;
+  padding-bottom: .6rem;
+  margin: 3rem 0 1.5rem;
+}
+
+/* ---------- Skills badges ---------- */
+.btn-outline-primary {
+  border-color: var(--primary);
+  color: var(--primary);
+  border-radius: 999px;
+  font-size: .83rem;
+  font-weight: 500;
+  padding: .35rem 1rem;
+  transition: all var(--transition);
+  margin: .25rem .15rem;
+}
+
+.btn-outline-primary:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(79,70,229,.25);
+}
+
+/* ---------- Project cards ---------- */
+.row > .col { margin-bottom: 1.5rem; }
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.grid:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(79,70,229,.13);
+}
+
+.grid .card {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  width: 100% !important;
+  padding: 1.25rem 1.5rem;
+}
+
+/* Icon area */
+.grid .card .icon,
+.grid .card:first-child {
+  background: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  color: var(--primary);
+}
+
+/* Content area */
+.grid .card .content,
+.grid .card:last-child {
+  flex: 1;
+  padding: 1.25rem 1.5rem;
+}
+
+.grid .card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: .5rem;
+}
+
+.grid .card-text {
+  font-size: .88rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ---------- Timeline ---------- */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+  margin-bottom: 2rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--primary), var(--accent));
+  border-radius: 2px;
+}
+
+.timeline-item {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow);
+  transition: transform var(--transition);
+}
+
+.timeline-item:hover { transform: translateX(4px); }
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -2.4rem;
+  top: 1.1rem;
+  width: 10px;
+  height: 10px;
+  background: var(--primary);
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
+.timeline-item h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 .15rem;
+}
+
+.timeline-item h6 {
+  font-size: .8rem;
+  font-weight: 500;
+  color: var(--primary);
+  margin: 0 0 .25rem;
+}
+
+.timeline-item p {
+  font-size: .88rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 1.5rem 0 .75rem;
+}
+
+/* ---------- Contact ---------- */
+.contact {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: transform var(--transition);
+}
+
+.contact:hover { transform: translateY(-3px); }
+
+.contact p { margin: 0; }
+.contact p:first-child { color: var(--text-muted); font-size: .82rem; margin-bottom: .25rem; }
+.contact p:last-child  { font-weight: 600; color: var(--text); font-size: .97rem; }
+
+/* CV button */
+.card.m-auto[style*="18rem"] {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  margin-top: 1.5rem !important;
+}
+
+.card.m-auto[style*="18rem"] .btn-outline-primary {
+  padding: .65rem 2rem;
+  font-size: .95rem;
+  border-radius: var(--radius);
+  border-radius: 999px;
+  display: block;
+  text-align: center;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  background: #1e1b4b !important;
+  color: #c4b5fd !important;
+  border-top: 3px solid var(--primary);
+}
+
+footer p { font-size: .88rem; color: #a5b4fc; }
+footer a { color: #a5b4fc !important; font-size: .88rem; transition: color var(--transition); }
+footer a:hover { color: #fff !important; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .card.m-auto.w-75 { width: 95% !important; }
+  nav#bienvenue { padding: 2.5rem 1rem 1.5rem; }
+  .row > .col { margin-bottom: 1rem; }
+}
+
+.btn-doc {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin: .75rem 1.5rem 1rem;
+  padding: .45rem 1.1rem;
+  background: var(--primary-light);
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+  border-radius: 999px;
+  font-size: .82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background var(--transition), color var(--transition), transform var(--transition);
+  text-align: center;
+}
+ 
+.btn-doc:hover {
+  background: var(--primary);
+  color: #fff;
+  transform: translateY(-2px);
+}
